@@ -1,0 +1,40 @@
+body {
+    background-color: #f8f9fa;
+  }
+  
+/* card */
+  .perfil-card,
+  .filtro-card,
+  .log-card {
+    border-radius: 5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    background-color: #fff;
+  }
+  
+   /* botao */
+  .btn-outline-primary,
+  .btn-outline-danger {
+    border-radius: 20px;
+    padding: 5px 15px;
+  }
+
+  .log-card{
+    height: 450px ;
+  }
+  
+  .filtros{
+    background: rgb(14, 13, 13);
+    color :#f9f4f4
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-row input,
+.input-row select {
+    flex: 1;
+}
