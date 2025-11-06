@@ -4,18 +4,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevHub Dashboard</title>
+    <title>BiblioFile Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="style.css/pag.principal.css" />
-
 </head>
 
 <body>
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">DevHub</a>
+            <a class="navbar-brand" href="#">BiblioFile</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
                 aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -24,14 +23,13 @@
             <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
                 <ul class="navbar-nav gap-3">
                     <li class="nav-item"><a class="nav-link active" href="#">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Projetos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Meus Livros</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Comunidade</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Recursos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Recomendações</a></li>
                 </ul>
             </div>
         </div>
     </nav>
-
 
     <main class="container mt-5">
         <div class="row justify-content-center">
@@ -40,55 +38,50 @@
             <div class="col-12 col-md-8 col-lg-7 mb-4">
                 <div class="card log-card mb-3">
                     <div class="card-body">
-                        <h4 class="mb-3">Registre sua leitura</h4>
+                        <h4 class="mb-3">Registre sua Leitura</h4>
+                        <form id="registrarLivro" action="">
+                            <div class="input-row">
+                                <input type="text" id="titulo" class="form-control" placeholder="Título do Livro">
+                                <input type="text" id="autor" class="form-control" placeholder="Autor">
+                            </div>
 
-                        
-                        <div class="input-row">
-                            <input type="text" class="form-control" placeholder="Título do Livro">
+                            <div class="input-row">
+                                <select class="form-select" id="genero">
+                                    <option value="">Selecione o gênero</option>
+                                    <option>Fantasia</option>
+                                    <option>Ficção Científica</option>
+                                    <option>Romance</option>
+                                </select>
+                                <input type="text" id="totalDePaginas" class="form-control"
+                                    placeholder="Total de Páginas (Ex: 350)">
+                            </div>
 
-                        </div>
+                            <div class="input-row">
+                                <input type="text" class="form-control" id="tempoDeLeitura"
+                                    placeholder="Tempo de Leitura (horas)">
+                                <select class="form-select" id="nota">
+                                    <option value="">Selecione uma nota (1-5)</option>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5</option>
+                                </select>
+                            </div>
 
-                        <div class="input-row">
-                            <input type="text" class="form-control" placeholder="Título do Livro">
-                            <select class="form-select">
-                                <option value="">Nota</option>
-                                <option>8</option>
-                                <option>6,6</option>
-                                <option>9</option>
-                            </select>
-                        </div>
+                            <div class="input-row" style="height: 85px;">
+                                <input type="text" class="form-control" id="opiniao"
+                                    placeholder="Compartilhe sua opinião sobre o livro...">
+                            </div>
+                            <button>cancelar</button>
+                            <button>registrar leitura</button>
 
-                        <div class="input-row">
-                            <input type="text" class="form-control" placeholder="Título do Livro">
-                            <select class="form-select">
-                                <option value="">Nota</option>
-                                <option>8</option>
-                                <option>6,6</option>
-                                <option>9</option>
-                            </select>
-                        </div>
-
-                        <div class="input-row">
-                            <input type="text" class="form-control" placeholder="Título do Livro">
-                            <select class="form-select">
-                                <option value="">Nota</option>
-                                <option>8</option>
-                                <option>6,6</option>
-                                <option>9</option>
-                            </select>
-                        </div>
-
-                        <div class="input-row">
-                            <input type="text" class="form-control" placeholder="Título do Livro">
-                            <select class="form-select">
-                                <option value="">Nota</option>
-                                <option>8</option>
-                                <option>6,6</option>
-                                <option>9</option>
-                            </select>
-                        </div>
+                        </form>
                     </div>
                 </div>
+
+                <div id="trescard"></div>
+
             </div>
 
             <!-- PERFIL E FILTROS -->
@@ -97,9 +90,9 @@
                     <img src="/back-end-alex/src/foto/perfil.png" class="rounded-circle mx-auto mb-3" width="120"
                         alt="Perfil">
                     <div class="card-body">
-                        <h5 class="card-title fw-bold">Seu Nome</h5>
-                        <p class="text-muted small mb-1">Leitor ativo</p>
-                        <p class="small text-secondary">DevHub</p>
+                        <h5 class="card-title fw-bold">Maria Silva</h5>
+                        <p class="text-muted small mb-1">Leitora ávida</p>
+                        <p class="small text-secondary">47 Livros Lidos | Média de Notas: 4.2</p>
                     </div>
                 </div>
 
@@ -107,18 +100,22 @@
                 <div class="card filtro-card text-center p-4">
                     <h5 class="fw-bold mb-3">Filtros</h5>
                     <div class="d-flex flex-column gap-2">
-                        <label for="">Todos Gêneros</label>
+                        <label for="">Gênero</label>
                         <select class="form-select">
-                            <option>Selecione</option>
+                            <option>Todos os gêneros</option>
+                            <option>Fantasia</option>
+                            <option>Ficção Científica</option>
                             <option>Romance</option>
-                            <option>Comédia</option>
                         </select>
 
                         <label for="">Nota</label>
                         <select class="form-select">
-                            <option>8</option>
-                            <option>6,6</option>
-                            <option>9</option>
+                            <option>Todas as notas</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
                         </select>
 
                         <button class="btn btn-primary mt-2">Aplicar Filtros</button>
@@ -128,6 +125,58 @@
         </div>
     </main>
 
+    <script>
+
+        document.getElementById('registrarLivro').addEventListener('submit', function(){
+            const livro = {
+                titulo: document.getElementById("titulo").value,
+                autor: document.getElementById("autor").value,
+                genero: document.getElementById("genero").value,
+                totalDePaginas: document.getElementById("totalDePaginas").value,
+                tempoDeLeitura: document.getElementById("tempoDeLeitura").value,
+                nota: document.getElementById("nota").value,
+                opiniao: document.getElementById("opiniao").value
+            };
+
+            const res =  fetch("http://localhost:3000/livros", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(livro)
+            });
+
+            const data =  res.json();
+            alert(data.mensagem);
+        })
+        
+        //LISTAR OS LIVROS CADASTRADOS
+        fetch('http://localhost:3000/livros', {
+            method: "GET",
+            headers: {
+                "Content-type": "application/json",
+            }
+        })
+        .then(res => res.json())
+        .then(array =>{
+            let html = "";
+            for (let index = 0; index < array.length; index++) {
+                const element = array[index];
+                html += `
+                    <div class="card text-start" style="width: 190px;">
+                        <div class="card-body width:190px">
+                            <h4 class="card-title">${element.titulo,autor,genero,totalDePaginas,tempoDeLeitura,nota,opiniao}</h4>
+                            <p class="card-text">J.R.R. Tolkien<br><strong>Fantasia</strong><br>Nota: ⭐ 5.0</p>
+                        </div>
+                    </div>`;
+                
+            }
+            document.getElementById("trescard").innerHTML= html;
+        })
+        .catch(err => console.log(err));
+        
+    </script>
+
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
